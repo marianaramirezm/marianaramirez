@@ -103,6 +103,7 @@ const blog = defineCollection({
     z
       .object({
         title: z.string().min(1),
+        seoTitle: z.string().min(1).optional(),
         description: z.string().min(1),
         date: z.coerce.date(),
         lang: z.enum(['en', 'es']),
