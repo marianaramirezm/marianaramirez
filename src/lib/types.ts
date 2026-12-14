@@ -83,6 +83,7 @@ export type BlogImageCredit = {
 
 export type BlogData = {
   title: string;
+  seoTitle?: string;
   description: string;
   date: Date;
   lang: 'en' | 'es';

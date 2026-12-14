@@ -137,6 +137,7 @@ export function blogPostingNode(options: {
   site: URL;
   path: string;
   title: string;
+  seoTitle?: string;
   description: string;
   locale: Locale;
   published: Date;
@@ -148,6 +149,9 @@ export function blogPostingNode(options: {
   const node: Record<string, unknown> = {
     '@type': ['BlogPosting', 'Article'],
     headline: options.title,
+    ...(options.seoTitle && options.seoTitle !== options.title
+      ? { alternativeHeadline: options.seoTitle }
+      : {}),
     description: options.description,
     datePublished: published,
     dateModified: published,
